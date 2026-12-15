@@ -525,6 +525,55 @@
 })();
 </script>
 <script>
+(function () {
+  var track = document.querySelector('.track');
+  if (!track) return;
+  var scenes = Array.prototype.slice.call(track.querySelectorAll('.scene'));
+  if (scenes.length < 2) return;
+  var current = 0;
+  var timer = null;
+
+  function nearestIndex() {
+    var best = 0;
+    var bestDist = Infinity;
+    for (var i = 0; i < scenes.length; i++) {
+      var dist = Math.abs(scenes[i].offsetLeft - track.scrollLeft);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    }
+    return best;
+  }
+
+  function resetScene(scene) {
+    // Never disturb a memo being edited in this scene.
+    var active = document.activeElement;
+    if (active && scene.contains(active) && active.tagName === 'TEXTAREA') return;
+    if (scene.scrollTop !== 0) scene.scrollTop = 0;
+  }
+
+  function settle() {
+    timer = null;
+    var index = nearestIndex();
+    if (index === current) return; // partial swipe back: keep reading position
+    current = index;
+    // Incoming scene starts at its photo. Resetting the now off-screen
+    // scenes here means returning to one also starts at its photo,
+    // without any visible jump during the swipe itself.
+    scenes.forEach(function (scene) { resetScene(scene); });
+  }
+
+  track.addEventListener('scroll', function () {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(settle, 140);
+  }, { passive: true });
+  if ('onscrollend' in track) {
+    track.addEventListener('scrollend', function () {
+      if (timer) clearTimeout(timer);
+      settle();
+    }, { passive: true });
+  }
+})();
+</script>
+<script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
