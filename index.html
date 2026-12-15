@@ -6,14 +6,16 @@
 <title>Everyday Japan — Subway Words 語学版プレビュー</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #eef1f7; color: #26304a; }
-  header { background: #93a7cc; color: #fff; padding: 14px 16px; }
+  html, body { height: 100%; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #eef1f7; color: #26304a; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+  header { position: sticky; top: 0; z-index: 30; flex: 0 0 auto; background: #93a7cc; color: #fff; padding: 12px 16px; box-shadow: 0 2px 8px rgba(38,48,74,.18); }
   header h1 { font-size: 20px; }
   header p { font-size: 13px; opacity: .95; margin-top: 2px; }
-  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-  .scene { flex: 0 0 100%; scroll-snap-align: start; padding: 14px 14px 28px; max-width: 640px; margin: 0 auto; }
+  .track { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .scene { flex: 0 0 100%; scroll-snap-align: start; padding: 0 14px 28px; max-width: 640px; margin: 0 auto; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
   @media (min-width: 700px) { .scene { flex-basis: 640px; } }
-  .shead { margin-bottom: 10px; }
+  .shead { position: sticky; top: 0; z-index: 10; background: #dbe3f2; margin: 0 -14px 12px; padding: 10px 14px 9px; box-shadow: 0 2px 6px rgba(38,48,74,.12); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .shead .tja { flex-basis: 100%; }
   .sno { font-size: 12px; color: #5a6b8c; font-weight: bold; }
   .shead h2 { font-size: 22px; color: #2c3a5c; }
   .tja { font-size: 14px; color: #5a6b8c; }
@@ -61,7 +63,7 @@
   .promo-btn.line { background: #06c755; }
   .promo-btn:active { opacity: .85; }
   .promo-small { font-size: 12px; color: #6b7690; text-align: center; margin-top: 8px; }
-  footer { text-align: center; font-size: 12px; color: #6b7690; padding: 10px 16px 24px; }
+  footer { flex: 0 0 auto; text-align: center; font-size: 12px; color: #6b7690; padding: 6px 16px 8px; }
 </style>
 </head>
 <body>
