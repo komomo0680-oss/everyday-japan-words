@@ -1,5 +1,5 @@
-const CACHE = 'everyday-japan-words-v1-20261215';
-const CORE = ['./', './index.html'];
+const CACHE = 'everyday-japan-words-v2-20261215-icon';
+const CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
