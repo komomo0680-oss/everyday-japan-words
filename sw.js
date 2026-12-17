@@ -1,4 +1,4 @@
-const CACHE = 'everyday-japan-words-v3-20261217-playprep';
+const CACHE = 'everyday-japan-words-v4-20261217-series';
 const CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './manifest.json', './icon-maskable-512.png'];
 
 self.addEventListener('install', (event) => {
